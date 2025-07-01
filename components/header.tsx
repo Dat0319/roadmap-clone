@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ChevronDown, Menu, X, Bot, Sun, Moon } from "lucide-react"
+import { ChevronDown, Menu, X, Bot, Sun, Moon, Map } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useLanguage } from "@/contexts/language-context"
 import { LanguageSwitcher } from "@/components/language-switcher"
@@ -14,6 +14,7 @@ export function Header() {
   const { t, isLoaded } = useLanguage()
 
   // Show loading state while language is loading
+  // <Map className="h-5 w-5 text-white" />
   if (!isLoaded) {
     return (
       <header className="border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-slate-900/60">
@@ -21,7 +22,9 @@ export function Header() {
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center space-x-8">
               <Link href="/" className="flex items-center space-x-2">
+                <div className="h-8 w-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
                 <img src="/logo.png" alt="Roadmap Logo" className="h-8 w-auto" />
+                </div>
               </Link>
               <nav className="hidden md:flex items-center space-x-6">
                 <div className="h-4 w-16 bg-slate-200 dark:bg-slate-700 rounded animate-pulse"></div>
@@ -56,7 +59,9 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center space-x-8">
             <Link href="/" className="flex items-center space-x-2">
-              <img src="/logo.png" alt="Roadmap Logo" className="h-8 w-auto" />
+              <div className="h-8 w-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                <img src="/logo.png" alt="Roadmap Logo" className="h-8 w-auto" />
+              </div>
             </Link>
 
             <nav className="hidden md:flex items-center space-x-6">
@@ -99,13 +104,17 @@ export function Header() {
               <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
               <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
             </Button>
-            <Button
-              variant="ghost"
-              className="text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
-            >
-              {t("login")}
-            </Button>
-            <Button className="bg-blue-600 hover:bg-blue-700">{t("signUp")}</Button>
+            <Link href="/login">
+              <Button
+                variant="ghost"
+                className="text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+              >
+                {t("login")}
+              </Button>
+            </Link>
+            <Link href="/signup">
+              <Button className="bg-blue-600 hover:bg-blue-700">{t("signUp")}</Button>
+            </Link>
           </div>
 
           <button className="md:hidden text-slate-700 dark:text-slate-300" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -158,13 +167,17 @@ export function Header() {
                   <Moon className="absolute h-4 w-4 ml-2 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                   <span className="ml-6">{t("toggleTheme")}</span>
                 </Button>
-                <Button
-                  variant="ghost"
-                  className="text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white justify-start"
-                >
-                  {t("login")}
-                </Button>
-                <Button className="bg-blue-600 hover:bg-blue-700 justify-start">{t("signUp")}</Button>
+                <Link href="/login" onClick={() => setIsMenuOpen(false)}>
+                  <Button
+                    variant="ghost"
+                    className="text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white justify-start w-full"
+                  >
+                    {t("login")}
+                  </Button>
+                </Link>
+                <Link href="/signup" onClick={() => setIsMenuOpen(false)}>
+                  <Button className="bg-blue-600 hover:bg-blue-700 justify-start w-full">{t("signUp")}</Button>
+                </Link>
               </div>
             </nav>
           </div>

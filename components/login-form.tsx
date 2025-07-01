@@ -1,0 +1,191 @@
+"use client"
+
+import { useState } from "react"
+import Link from "next/link"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import * as z from "zod"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Separator } from "@/components/ui/separator"
+import { Eye, EyeOff, Mail, Github } from "lucide-react"
+import { useLanguage } from "@/contexts/language-context"
+
+const loginSchema = z.object({
+  email: z.string().min(1, "emailRequired").email("emailInvalid"),
+  password: z.string().min(1, "passwordRequired").min(8, "passwordMinLength"),
+  rememberMe: z.boolean().default(false),
+})
+
+type LoginFormData = z.infer<typeof loginSchema>
+
+export function LoginForm() {
+  const { t, isLoaded } = useLanguage()
+  const [showPassword, setShowPassword] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+    watch,
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
+  })
+
+  const rememberMe = watch("rememberMe")
+
+  const onSubmit = async (data: LoginFormData) => {
+    setIsLoading(true)
+    // Simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+    console.log("Login data:", data)
+    setIsLoading(false)
+    // Handle login logic here
+  }
+
+  const handleSocialLogin = (provider: string) => {
+    console.log(`Login with ${provider}`)
+    // Handle social login logic here
+  }
+
+  if (!isLoaded) {
+    return (
+      <div className="w-full max-w-md space-y-8">
+        <div className="text-center">
+          <div className="h-8 w-48 bg-slate-200 dark:bg-slate-700 rounded mx-auto mb-2 animate-pulse"></div>
+          <div className="h-4 w-64 bg-slate-200 dark:bg-slate-700 rounded mx-auto animate-pulse"></div>
+        </div>
+        <div className="bg-white dark:bg-slate-800 p-8 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700">
+          <div className="space-y-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-10 bg-slate-200 dark:bg-slate-700 rounded animate-pulse"></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="w-full max-w-md space-y-8">
+      <div className="text-center">
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{t("loginTitle")}</h1>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">{t("loginSubtitle")}</p>
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 p-8 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700">
+        {/* Social Login Buttons */}
+        <div className="space-y-3 mb-6">
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full bg-transparent"
+            onClick={() => handleSocialLogin("google")}
+          >
+            <Mail className="h-4 w-4 mr-2" />
+            {t("loginWithGoogle")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full bg-transparent"
+            onClick={() => handleSocialLogin("github")}
+          >
+            <Github className="h-4 w-4 mr-2" />
+            {t("loginWithGitHub")}
+          </Button>
+        </div>
+
+        <div className="relative">
+          <div className="absolute inset-0 flex items-center">
+            <Separator className="w-full" />
+          </div>
+          <div className="relative flex justify-center text-xs uppercase">
+            <span className="bg-white dark:bg-slate-800 px-2 text-slate-500 dark:text-slate-400">
+              {t("orContinueWith")}
+            </span>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-6">
+          <div className="space-y-2">
+            <Label htmlFor="email">{t("email")}</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder={t("emailPlaceholder")}
+              {...register("email")}
+              className={errors.email ? "border-red-500" : ""}
+            />
+            {errors.email && <p className="text-sm text-red-500">{t(errors.email.message as any)}</p>}
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="password">{t("password")}</Label>
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder={t("passwordPlaceholder")}
+                {...register("password")}
+                className={errors.password ? "border-red-500 pr-10" : "pr-10"}
+              />
+              <button
+                type="button"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4 text-slate-400" />
+                ) : (
+                  <Eye className="h-4 w-4 text-slate-400" />
+                )}
+              </button>
+            </div>
+            {errors.password && <p className="text-sm text-red-500">{t(errors.password.message as any)}</p>}
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <Checkbox
+                id="rememberMe"
+                checked={rememberMe}
+                onCheckedChange={(checked) => setValue("rememberMe", checked as boolean)}
+              />
+              <Label htmlFor="rememberMe" className="text-sm">
+                {t("rememberMe")}
+              </Label>
+            </div>
+            <Link href="/forgot-password" className="text-sm text-blue-600 hover:text-blue-500">
+              {t("forgotPassword")}
+            </Link>
+          </div>
+
+          <Button type="submit" className="w-full" disabled={isLoading}>
+            {isLoading ? (
+              <div className="flex items-center space-x-2">
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                <span>{t("loginButton")}</span>
+              </div>
+            ) : (
+              t("loginButton")
+            )}
+          </Button>
+        </form>
+
+        <div className="mt-6 text-center">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            {t("dontHaveAccount")}{" "}
+            <Link href="/signup" className="text-blue-600 hover:text-blue-500 font-medium">
+              {t("signUpHere")}
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
