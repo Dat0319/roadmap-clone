@@ -10,7 +10,7 @@ export default async function RoadmapPage({ params }: RoadmapPageProps) {
   const { slug } = await params
 
   return (
-    <div className="min-h-screen bg-slate-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
       <Header />
       <main>
         <RoadmapDetail slug={slug} />

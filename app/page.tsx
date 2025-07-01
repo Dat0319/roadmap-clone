@@ -5,7 +5,7 @@ import { AITutorButton } from "@/components/ai-tutor-button"
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-slate-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
       <Header />
       <main>
         <HeroSection />

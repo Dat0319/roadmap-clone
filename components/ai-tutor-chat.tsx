@@ -6,6 +6,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Send, Bot, User } from "lucide-react"
+import { useLanguage } from "@/contexts/language-context"
 
 interface Message {
   id: string
@@ -15,11 +16,11 @@ interface Message {
 }
 
 export function AITutorChat() {
+  const { t } = useLanguage()
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
-      content:
-        "Hi! I'm your AI tutor. I can help you with any questions about the roadmaps, programming concepts, or career guidance. What would you like to learn about?",
+      content: t("aiTutorChatWelcome"),
       role: "assistant",
       timestamp: new Date(),
     },
@@ -70,7 +71,7 @@ export function AITutorChat() {
       console.error("Error:", error)
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: "I'm sorry, I encountered an error. Please try again.",
+        content: t("errorMessage"),
         role: "assistant",
         timestamp: new Date(),
       }
@@ -95,7 +96,9 @@ export function AITutorChat() {
             )}
             <div
               className={`max-w-[80%] rounded-lg p-3 ${
-                message.role === "user" ? "bg-blue-600 text-white" : "bg-slate-700 text-slate-200"
+                message.role === "user"
+                  ? "bg-blue-600 text-white"
+                  : "bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200"
               }`}
             >
               <p className="text-sm">{message.content}</p>
@@ -112,15 +115,15 @@ export function AITutorChat() {
             <div className="h-8 w-8 rounded-full bg-purple-500 flex items-center justify-center flex-shrink-0">
               <Bot className="h-4 w-4 text-white" />
             </div>
-            <div className="bg-slate-700 rounded-lg p-3">
+            <div className="bg-slate-100 dark:bg-slate-700 rounded-lg p-3">
               <div className="flex space-x-1">
-                <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></div>
+                <div className="w-2 h-2 bg-slate-500 dark:bg-slate-400 rounded-full animate-bounce"></div>
                 <div
-                  className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"
+                  className="w-2 h-2 bg-slate-500 dark:bg-slate-400 rounded-full animate-bounce"
                   style={{ animationDelay: "0.1s" }}
                 ></div>
                 <div
-                  className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"
+                  className="w-2 h-2 bg-slate-500 dark:bg-slate-400 rounded-full animate-bounce"
                   style={{ animationDelay: "0.2s" }}
                 ></div>
               </div>
@@ -129,13 +132,13 @@ export function AITutorChat() {
         )}
       </div>
 
-      <form onSubmit={handleSubmit} className="p-4 border-t border-slate-700">
+      <form onSubmit={handleSubmit} className="p-4 border-t border-slate-200 dark:border-slate-700">
         <div className="flex space-x-2">
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask me anything about programming..."
-            className="flex-1 bg-slate-700 border-slate-600 text-white placeholder-slate-400"
+            placeholder={t("askAnything")}
+            className="flex-1 bg-white border-slate-300 text-slate-900 placeholder-slate-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white dark:placeholder-slate-400"
             disabled={isLoading}
           />
           <Button type="submit" disabled={isLoading || !input.trim()}>
