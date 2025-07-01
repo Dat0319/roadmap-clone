@@ -1,0 +1,25 @@
+import Link from "next/link"
+
+interface RoadmapCardProps {
+  title: string
+  icon: string
+  isNew?: boolean
+}
+
+export function RoadmapCard({ title, icon, isNew = false }: RoadmapCardProps) {
+  const slug = title.toLowerCase().replace(/\s+/g, "-")
+
+  return (
+    <Link href={`/roadmap/${slug}`}>
+      <div className="group relative bg-slate-800/50 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 rounded-lg p-4 transition-all duration-200 cursor-pointer">
+        {isNew && (
+          <div className="absolute -top-2 -right-2 bg-purple-500 text-white text-xs px-2 py-1 rounded-full">New</div>
+        )}
+        <div className="flex items-center space-x-3">
+          <span className="text-2xl">{icon}</span>
+          <span className="text-slate-200 group-hover:text-white font-medium">{title}</span>
+        </div>
+      </div>
+    </Link>
+  )
+}
