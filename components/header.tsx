@@ -14,6 +14,7 @@ export function Header() {
   const { t, isLoaded } = useLanguage()
 
   // Show loading state while language is loading
+  // <div className="h-8 w-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
   // <Map className="h-5 w-5 text-white" />
   if (!isLoaded) {
     return (
@@ -22,9 +23,7 @@ export function Header() {
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center space-x-8">
               <Link href="/" className="flex items-center space-x-2">
-                <div className="h-8 w-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
                 <img src="/logo.png" alt="Roadmap Logo" className="h-8 w-auto" />
-                </div>
               </Link>
               <nav className="hidden md:flex items-center space-x-6">
                 <div className="h-4 w-16 bg-slate-200 dark:bg-slate-700 rounded animate-pulse"></div>
@@ -59,9 +58,7 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center space-x-8">
             <Link href="/" className="flex items-center space-x-2">
-              <div className="h-8 w-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-                <img src="/logo.png" alt="Roadmap Logo" className="h-8 w-auto" />
-              </div>
+              <img src="/logo.png" alt="Roadmap Logo" className="h-8 w-auto" />
             </Link>
 
             <nav className="hidden md:flex items-center space-x-6">
