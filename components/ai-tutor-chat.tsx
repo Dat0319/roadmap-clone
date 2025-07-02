@@ -82,7 +82,7 @@ export function AITutorChat() {
   };
 
   return (
-    <div className='flex flex-col h-full'>
+    <div className='flex flex-col' style={{ height: 'calc(100% - 53px)' }}>
       <div className='flex-1 overflow-y-auto p-4 space-y-4'>
         {messages.map(message => (
           <div
@@ -103,7 +103,9 @@ export function AITutorChat() {
                   : 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200'
               }`}
             >
-              <p className='text-sm'>{message.content}</p>
+              <pre className='text-sm whitespace-pre-wrap break-words'>
+                {message.content}
+              </pre>
             </div>
             {message.role === 'user' && (
               <div className='h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0'>

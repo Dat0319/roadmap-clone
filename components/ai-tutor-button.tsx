@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Bot } from 'lucide-react';
+import { Bot, X } from 'lucide-react';
 import { useState } from 'react';
 import { AITutorChat } from './ai-tutor-chat';
 
@@ -21,11 +21,14 @@ export function AITutorButton() {
 
       {isOpen && (
         <div className='fixed inset-0 z-50 flex items-end justify-end p-6'>
-          <div className='bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-2xl w-full max-w-md h-96 flex flex-col'>
+          <div className='bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-2xl w-full max-w-md h-[600px] flex flex-col'>
             <div className='flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-700'>
               <h3 className='font-semibold text-slate-900 dark:text-white'>
                 AI Tutor
               </h3>
+              <div className='text-lg' onClick={() => setIsOpen(false)}>
+                <X className='h-6 w-6' />
+              </div>
             </div>
             <AITutorChat />
           </div>
